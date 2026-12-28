@@ -24,7 +24,7 @@ To run the tests (which use the example inputs):
 
 ### Run
 
-Run the `main` day classes (`Day1`, `Day2`, etc.) in your IDE, or on the command line (example for day 1):
+Run day classes (`Day1`, `Day2`, etc.) in your IDE, or on the command line (example for day 1):
 
 ```shell
 ./mvnw compile
