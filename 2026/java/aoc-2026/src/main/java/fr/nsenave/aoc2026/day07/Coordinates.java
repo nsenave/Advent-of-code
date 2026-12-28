@@ -8,4 +8,11 @@ public record Coordinates(int x, int y) {
         return new Coordinates(halfwayX, halfwayY);
     }
 
+    /** Matches answer expected format. */
+    @SuppressWarnings("all") // IntelliJ generates a warning here, begging to use jspecify / jetbrains annotations
+    @Override
+    public String toString() {
+        return x + "," + y;
+    }
+
 }
