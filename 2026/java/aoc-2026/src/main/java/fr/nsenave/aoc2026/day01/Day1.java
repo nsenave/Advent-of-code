@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-class Day1 implements Day<List<Integer>> {
+class Day1 implements Day<List<Integer>, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day1()).compute(

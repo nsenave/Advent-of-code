@@ -8,7 +8,7 @@ import fr.nsenave.aoc2026.parser.ListParser;
 import java.io.IOException;
 import java.nio.file.Path;
 
-public class Day6 implements Day<InstructionManual> {
+public class Day6 implements Day<InstructionManual, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day6()).compute(

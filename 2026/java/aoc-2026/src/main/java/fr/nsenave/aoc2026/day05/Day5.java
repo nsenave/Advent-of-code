@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Day5 implements Day<List<Button>> {
+public class Day5 implements Day<List<Button>, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day5()).compute(

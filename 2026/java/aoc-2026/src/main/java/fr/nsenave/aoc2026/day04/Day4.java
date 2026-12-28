@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-public class Day4 implements Day<List<String>> {
+public class Day4 implements Day<List<String>, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day4()).compute(
@@ -28,8 +28,11 @@ public class Day4 implements Day<List<String>> {
         return true;
     }
 
+    private static final int MAX_SEQUENCE_ITERATIONS = 10_000_000;
+
+    // Brute forcing method iteration on 1 length sequences, then 2 lengths sequences etc.
     int shortestSequenceLength(String barcode) {
-        SequenceIterator sequenceIterator = new SequenceIterator();
+        SequenceIterator sequenceIterator = new SequenceIterator(MAX_SEQUENCE_ITERATIONS);
         while (sequenceIterator.hasNext()) {
             String sequence = sequenceIterator.next();
             if (matches(sequence, barcode)) {
@@ -37,6 +40,7 @@ public class Day4 implements Day<List<String>> {
             }
         }
         throw new IllegalStateException("A match was expected at some point...");
+        // If this error happen, consider raising up sequence max iterations.
     }
 
     @Override

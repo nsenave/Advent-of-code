@@ -6,14 +6,18 @@ public class SequenceIterator implements Iterator<String> {
 
     private static final char[] COLORS = {'r', 'o', 'y', 'g', 'b', 'v'};
 
-    private static final int MAX_ITERATIONS = 10_000;
+    private final int maxIterations;
     private int iterations = 0;
     private int current = 0;
     private int currentLength = 1;
 
+    public SequenceIterator(int maxIterations) {
+        this.maxIterations = maxIterations;
+    }
+
     @Override
     public boolean hasNext() {
-        return iterations < MAX_ITERATIONS;
+        return iterations < maxIterations;
     }
 
     @Override

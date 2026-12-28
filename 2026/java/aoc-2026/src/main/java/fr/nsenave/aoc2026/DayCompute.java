@@ -5,11 +5,11 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 
-public class DayCompute<P> {
+public class DayCompute<P, A> {
 
-    private final Day<P> day;
+    private final Day<P, A> day;
 
-    public DayCompute(Day<P> day) {
+    public DayCompute(Day<P, A> day) {
         this.day = day;
     }
 

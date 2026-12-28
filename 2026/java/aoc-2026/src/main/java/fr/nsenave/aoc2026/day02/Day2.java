@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class Day2 implements Day<String> {
+public class Day2 implements Day<String, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day2()).compute(

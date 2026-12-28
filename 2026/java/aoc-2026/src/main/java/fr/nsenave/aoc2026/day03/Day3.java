@@ -8,7 +8,7 @@ import fr.nsenave.aoc2026.parser.ListParser;
 import java.io.IOException;
 import java.nio.file.Path;
 
-public class Day3 implements Day<TreeArea> {
+public class Day3 implements Day<TreeArea, Long> {
 
     void main() throws IOException {
         new DayCompute<>(new Day3()).compute(

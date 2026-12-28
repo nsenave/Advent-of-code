@@ -5,13 +5,14 @@ import java.nio.file.Path;
 
 /**
  * @param <P> Type chosen to hold puzzle input data.
+ * @param <A> Answer type.
  */
-public interface Day<P> {
+public interface Day<P, A> {
 
     P parseInput(Path inputFile) throws IOException;
 
-    Long part1(P puzzleInput);
+    A part1(P puzzleInput);
 
-    Long part2(P puzzleInput);
+    A part2(P puzzleInput);
 
 }
