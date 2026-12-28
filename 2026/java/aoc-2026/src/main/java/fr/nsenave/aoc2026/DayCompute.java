@@ -13,20 +13,33 @@ public class DayCompute<P, A> {
         this.day = day;
     }
 
-    @SuppressWarnings("all") // for println warnings
     public void compute(Path inputPath) throws IOException {
+        P puzzleInput = parse(inputPath);
+        part1(puzzleInput);
+        part2(puzzleInput);
+    }
+
+    @SuppressWarnings("all") // for println warnings
+    public P parse(Path inputPath) throws IOException {
         IO.println("Parsing input: " + inputPath.getFileName());
         Instant start0 = Instant.now();
         P puzzleInput = day.parseInput(inputPath);
         Instant finish0 = Instant.now();
         IO.println("Input parsed in " + formatDuration(start0, finish0));
+        return puzzleInput;
+    }
 
+    @SuppressWarnings("all") // for println warnings
+    public void part1(P puzzleInput) {
         IO.println("--- Part One ---");
         Instant start1 = Instant.now();
         IO.println("Answer: " + day.part1(puzzleInput));
         Instant finish1 = Instant.now();
         IO.println("Part one computed in " + formatDuration(start1, finish1));
+    }
 
+    @SuppressWarnings("all") // for println warnings
+    public void part2(P puzzleInput) {
         IO.println("--- Part Two ---");
         Instant start2 = Instant.now();
         IO.println("Answer: " + day.part2(puzzleInput));

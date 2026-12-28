@@ -11,36 +11,29 @@ import java.util.List;
 
 public class Day4 implements Day<List<String>, Long> {
 
-    void main() throws IOException {
-        new DayCompute<>(new Day4()).compute(
-                Config.resolveInputPath("day04.txt"));
+    private final static boolean benchmark = false;
+
+    @SuppressWarnings("all") // println
+    static void main() throws IOException {
+        var implem1 = new DayCompute<>(new Day4(new Part1BruteForce()));
+        var implem2 = new DayCompute<>(new Day4(new Part1Groups()));
+
+        var barcodes = implem2.parse(Config.resolveInputPath("day04.txt"));
+
+        if (benchmark) {
+            IO.println("=== Brute force solution ===");
+            implem1.part1(barcodes); // computes in seconds
+            IO.println("=== Groups solution ===");
+        }
+        implem2.part1(barcodes); // computes in milli seconds
+
+        implem2.part2(barcodes);
     }
 
-    boolean matches(String sequence, String barcode) {
-        for (int i = 0; i < barcode.length(); i ++) {
-            char instruction = barcode.charAt(i);
-            if (instruction == '?')
-                continue;
-            char c = sequence.charAt(i % sequence.length());
-            if (c != instruction)
-                return false;
-        }
-        return true;
-    }
+    private final Part1Solver part1Solver;
 
-    private static final int MAX_SEQUENCE_ITERATIONS = 10_000_000;
-
-    // Brute forcing method iteration on 1 length sequences, then 2 lengths sequences etc.
-    int shortestSequenceLength(String barcode) {
-        SequenceIterator sequenceIterator = new SequenceIterator(MAX_SEQUENCE_ITERATIONS);
-        while (sequenceIterator.hasNext()) {
-            String sequence = sequenceIterator.next();
-            if (matches(sequence, barcode)) {
-                return sequence.length();
-            }
-        }
-        throw new IllegalStateException("A match was expected at some point...");
-        // If this error happen, consider raising up sequence max iterations.
+    public Day4(Part1Solver part1Solver) {
+        this.part1Solver = part1Solver;
     }
 
     @Override
@@ -50,7 +43,7 @@ public class Day4 implements Day<List<String>, Long> {
 
     @Override
     public Long part1(List<String> barcodes) {
-        return barcodes.stream().mapToLong(this::shortestSequenceLength).sum();
+        return barcodes.stream().mapToLong(part1Solver::shortestSequenceLength).sum();
     }
 
     @Override
