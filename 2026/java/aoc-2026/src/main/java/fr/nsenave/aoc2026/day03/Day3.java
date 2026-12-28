@@ -21,11 +21,10 @@ public class Day3 implements Day<TreeArea, Long> {
     }
 
     boolean isTreeSquare(TreeArea treeArea, int i, int j, int squareSize) {
-        boolean b = treeArea.isTree(i, j)
+        return treeArea.isTree(i, j)
                 && treeArea.isTree(i, j + squareSize)
                 && treeArea.isTree(i + squareSize, j)
                 && treeArea.isTree(i + squareSize, j + squareSize);
-        return b;
     }
 
     long countSquares(TreeArea treeArea) {
