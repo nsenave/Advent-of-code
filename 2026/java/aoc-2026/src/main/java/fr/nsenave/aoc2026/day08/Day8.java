@@ -5,6 +5,7 @@ import fr.nsenave.aoc2026.DayCompute;
 import fr.nsenave.aoc2026.config.Config;
 
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -68,8 +69,28 @@ public class Day8 implements Day<SeedParameters, String> {
     }
     // A while condition after each step would have done the job too.
 
+    public static final String PASSWORD_START_PREFIX = "100000000000000";
+
+    private void verify(int passwordStart) {
+        BigInteger bigInteger = new BigInteger(PASSWORD_START_PREFIX + String.valueOf(passwordStart));
+        if (bigInteger.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            throw new ArithmeticException("Password start value is too high.");
+            // If this happens the code must be reworked with BigInteger instead of Long as some places.
+        }
+    }
+
+    private long addPrefix(int passwordStart) {
+        return Long.parseLong(PASSWORD_START_PREFIX + passwordStart);
+    }
+
     @Override
     public String part2(SeedParameters puzzleInput) {
+        String seed = puzzleInput.seed();
+        int passwordStart = puzzleInput.passwordStart();
+        int passwordLength = puzzleInput.passwordLength();
+        verify(passwordStart);
+        long newPasswordStart = addPrefix(passwordStart);
         return "";
     }
+
 }
