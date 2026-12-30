@@ -48,7 +48,7 @@ public class Day8 implements Day<SeedParameters, String> {
         String seed = puzzleInput.seed();
         int passwordStart = puzzleInput.passwordStart();
         int passwordLength = puzzleInput.passwordLength();
-        int n = calculateStepCount(passwordStart, passwordLength, seed);
+        int n = calculateStepCount(passwordStart, passwordLength, seed.length());
         StringGenerator stringGenerator = new StringGenerator(seed);
         IntStream.range(0, n).forEach(_ -> stringGenerator.next());
         return stringGenerator.password(passwordStart, passwordLength);
@@ -57,25 +57,26 @@ public class Day8 implements Day<SeedParameters, String> {
     /**
      * The string has the length of the seed at the start.
      * Then, at each step, 1, then 2, then 3 etc. characters are added.
-     * So after n steps, the string length is seed + n(n+1) / 2.
+     * So after n steps, the string length is: seedLength + n(n+1) / 2.
      * The string to be produced must be at least of length passwordStart + passwordLength.
      * The gives the equation: seed + n(n+1) / 2 = passwordStart + passwordLength,
-     * which is a second degree equation: n² + n - 2(passwordStart + passwordLength - seed).
+     * which is a second degree equation: n² + n - 2(passwordStart + passwordLength - seedLength).
      * This method returns its positive solution (+ 1 for int truncation case).
      */
-    private static int calculateStepCount(int passwordStart, int passwordLength, String seed) {
-        int delta = 1 + 8 * (passwordStart + passwordLength - seed.length());
+    private static int calculateStepCount(int passwordStart, int passwordLength, int seedLength) {
+        int delta = 1 + 8 * (passwordStart + passwordLength - seedLength);
         return  (1 + (int) Math.sqrt(delta)) / 2;
     }
     // A while condition after each step would have done the job too.
+    // Yet, this idea is re-used in part 2.
 
     public static final String PASSWORD_START_PREFIX = "100000000000000";
 
-    private void verify(int passwordStart) {
-        BigInteger bigInteger = new BigInteger(PASSWORD_START_PREFIX + String.valueOf(passwordStart));
+    private void verify(int passwordStart, int passwordLength) {
+        BigInteger bigInteger = new BigInteger(PASSWORD_START_PREFIX + (passwordStart + passwordLength));
         if (bigInteger.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
-            throw new ArithmeticException("Password start value is too high.");
-            // If this happens the code must be reworked with BigInteger instead of Long as some places.
+            throw new ArithmeticException("Password range is too high.");
+            // If this happens the code must be reworked with BigInteger instead of Long at some places.
         }
     }
 
@@ -83,14 +84,28 @@ public class Day8 implements Day<SeedParameters, String> {
         return Long.parseLong(PASSWORD_START_PREFIX + passwordStart);
     }
 
+    static long reduce(int seedLength, long position) {
+        double delta = 1 + 8 * (position - seedLength);
+        return  (-1 + (long) Math.sqrt(delta)) / 2;
+    }
+
     @Override
     public String part2(SeedParameters puzzleInput) {
         String seed = puzzleInput.seed();
+        int seedLength = seed.length();
         int passwordStart = puzzleInput.passwordStart();
         int passwordLength = puzzleInput.passwordLength();
-        verify(passwordStart);
-        long newPasswordStart = addPrefix(passwordStart);
-        return "";
+        verify(passwordStart, passwordLength);
+        long newPasswordStart = passwordStart;//addPrefix(passwordStart);
+        StringBuilder password = new StringBuilder(passwordLength);
+        for (long p = newPasswordStart; p < newPasswordStart + passwordLength; p ++) {
+            long position = p;
+            while (position > seedLength) {
+                position = reduce(seedLength, position);
+            }
+            password.append(seed.charAt((int) position - 1));
+        }
+        return password.toString();
     }
 
 }

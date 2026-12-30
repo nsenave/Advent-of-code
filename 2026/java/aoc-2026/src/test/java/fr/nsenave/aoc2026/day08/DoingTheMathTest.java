@@ -67,6 +67,7 @@ public class DoingTheMathTest {
             IO.println("Current: " + current);
         }
 
+        assertEquals(2, solution(8, 5));
         assertEquals(8, solution(41, 5));
         assertEquals(41, solution(866, 5));
         assertEquals(866, solution(375416, 5));
@@ -81,6 +82,38 @@ public class DoingTheMathTest {
         for (int i = 375416; i < 376283; i ++) {
             assertEquals(866, solution(i, seedLength));
         }
+    }
+
+    @Test
+    void almostThere() {
+        long letsSay = 70468774241L + 10000;//376000;
+        int passwordLength = 16;
+        int seedLength = 5;
+        long step = solution(letsSay, seedLength);
+        long chunkStart = passwordStartAt(seedLength, step);
+        long nextChunkStart = chunkStart + step + 1;
+        if (letsSay + passwordLength >= nextChunkStart)
+            throw new IllegalStateException("chunk overflow");
+        long lengthToGenerate = letsSay - chunkStart + passwordLength;
+        IO.println("Length to generate: " +lengthToGenerate);
+        chunkStart = step;
+        if (step < lengthToGenerate)
+            throw new IllegalStateException("didn't expect that would go that soon"); // wouldn't happen with input
+        boolean keepPushing = true;
+        IO.println("Reduced value: " + step);
+        int jumps = 1;
+        while (keepPushing) {
+            long reduced = solution(chunkStart, seedLength);
+            IO.println("Reduced value: " + reduced);
+            if (reduced >= lengthToGenerate) {
+                chunkStart = reduced;
+                jumps ++;
+            }
+            else
+                keepPushing = false;
+        }
+        IO.println("Step in the end: " + chunkStart);
+        IO.println("Jumps: " + jumps);
     }
 
 }
