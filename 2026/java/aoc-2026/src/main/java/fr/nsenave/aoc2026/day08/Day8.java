@@ -5,7 +5,6 @@ import fr.nsenave.aoc2026.DayCompute;
 import fr.nsenave.aoc2026.config.Config;
 
 import java.io.IOException;
-import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -13,6 +12,7 @@ import java.util.stream.IntStream;
 
 public class Day8 implements Day<SeedParameters, String> {
 
+    @SuppressWarnings("all")
     void main() throws IOException {
         new DayCompute<>(new Day8()).compute(Config.resolveInputPath("day08.txt"));
     }
@@ -70,42 +70,46 @@ public class Day8 implements Day<SeedParameters, String> {
     // A while condition after each step would have done the job too.
     // Yet, this idea is re-used in part 2.
 
-    public static final String PASSWORD_START_PREFIX = "100000000000000";
+    /** Return the position (1-indexed) at which the sequence begin adding characters at given step. */
+    private static long startAt(long step, int seedLength) {
+        return seedLength + 1 + (step - 1) * step / 2;
+    }
 
-    private void verify(int passwordStart, int passwordLength) {
-        BigInteger bigInteger = new BigInteger(PASSWORD_START_PREFIX + (passwordStart + passwordLength));
-        if (bigInteger.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
-            throw new ArithmeticException("Password range is too high.");
-            // If this happens the code must be reworked with BigInteger instead of Long at some places.
+    /** Given a position (1-indexed) in the sequence, returns the step at which the character was added.*/
+    private static long rootStepOf(long position, int s) {
+        double delta = 1 + 8 * (position - s - 1);
+        return  (1 + (long) Math.sqrt(delta)) / 2;
+    }
+
+    static String solve(long passwordStart, int passwordLength, String seed) {
+        int seedLength = seed.length();
+        StringBuilder password = new StringBuilder(passwordLength);
+        for (long p = passwordStart; p < passwordStart + passwordLength; p ++) {
+            long position = p;
+            while (position > seedLength) {
+                long step = rootStepOf(position, seedLength);
+                long start = startAt(step, seedLength);
+                long shift = position - start;
+                position = 2 * step - 1 - shift;
+            }
+            password.append(seed.charAt((int) position - 1));
         }
+        return password.toString();
     }
 
-    private long addPrefix(int passwordStart) {
-        return Long.parseLong(PASSWORD_START_PREFIX + passwordStart);
-    }
+    private static final long LITTLE_SOMETHING = 100000000000000L;
 
-    static long reduce(int seedLength, long position) {
-        double delta = 1 + 8 * (position - seedLength);
-        return  (-1 + (long) Math.sqrt(delta)) / 2;
+    private long addALittleSomething(int passwordStart) {
+        return LITTLE_SOMETHING + passwordStart;
     }
 
     @Override
     public String part2(SeedParameters puzzleInput) {
         String seed = puzzleInput.seed();
-        int seedLength = seed.length();
         int passwordStart = puzzleInput.passwordStart();
         int passwordLength = puzzleInput.passwordLength();
-        verify(passwordStart, passwordLength);
-        long newPasswordStart = passwordStart;//addPrefix(passwordStart);
-        StringBuilder password = new StringBuilder(passwordLength);
-        for (long p = newPasswordStart; p < newPasswordStart + passwordLength; p ++) {
-            long position = p;
-            while (position > seedLength) {
-                position = reduce(seedLength, position);
-            }
-            password.append(seed.charAt((int) position - 1));
-        }
-        return password.toString();
+        long newPasswordStart = addALittleSomething(passwordStart);
+        return solve(newPasswordStart, passwordLength, seed);
     }
 
 }

@@ -2,7 +2,7 @@ package fr.nsenave.aoc2026.day08;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class Day8Test {
 
@@ -19,6 +19,12 @@ class Day8Test {
         assertEquals(8, seedParameters.passwordLength());
 
         assertEquals("dceacbed", day8.part1(seedParameters));
+
+        // Method developed for part 2 should work on part 1
+        assertEquals("dceacbed", Day8.solve(
+                seedParameters.passwordStart(), seedParameters.passwordLength(), seedParameters.seed()));
+
+        assertEquals("edebcaac", day8.part2(seedParameters));
     }
 
 }
